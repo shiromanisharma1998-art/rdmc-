@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Republic Digital Management Committee | Strategic Digital Marketing & Political Consulting Agency</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for professional appearance */
+        :root {
+            --primary-color: #ef4444; /* Red 500 - Strong, action-oriented color */
+            --secondary-color: #1f2937; /* Gray 800 - Professional dark text */
+        }
+        .text-primary { color: var(--primary-color); }
+        .bg-primary { background-color: var(--primary-color); }
+        .border-primary { border-color: var(--primary-color); }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb; /* Light Gray Background */
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #999; }
+        
+        /* Card shadow hover effect */
+        .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(239, 68, 68, 0.2), 0 10px 10px -5px rgba(239, 68, 68, 0.08);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#ef4444', // Red 500
+                        'secondary': '#1f2937', // Gray 800
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Custom Modal/Message Box for Success Confirmation -->
+    <!-- This replaces the use of alert() or confirm() -->
+    <div id="success-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden flex items-center justify-center z-[100]">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full text-center">
+            <i data-lucide="check-circle" class="w-12 h-12 text-green-500 mx-auto mb-4"></i>
+            <h3 class="text-xl font-bold text-secondary mb-2">Inquiry Sent Successfully!</h3>
+            <p class="text-gray-600 mb-6">Thank you for contacting RDMC. We will reach out to you within 24 hours.</p>
+            <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="bg-primary text-white py-2 px-6 rounded-lg hover:bg-red-700 transition">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar (Sticky) -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#home" class="text-xl sm:text-2xl font-extrabold text-secondary transition duration-300 flex items-center">
+                <span class="text-primary mr-1">R</span>DMC
+            </a>
+            
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-600 hover:text-primary font-medium transition duration-300">About</a>
+                <a href="#services" class="text-gray-600 hover:text-primary font-medium transition duration-300">Services</a>
+                <a href="#why-us" class="text-gray-600 hover:text-primary font-medium transition duration-300">Why Us?</a>
+                <a href="#pricing" class="text-gray-600 hover:text-primary font-medium transition duration-300">Pricing</a>
+                <a href="#contact" class="text-white bg-primary py-1 px-4 rounded-lg hover:bg-red-600 transition duration-300">Contact Us</a>
+            </div>
+            
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="menu-button" class="md:hidden text-secondary focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-inner pb-2">
+            <a href="#about" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-300" onclick="document.getElementById('mobile-menu').classList.add('hidden');">About</a>
+            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-300" onclick="document.getElementById('mobile-menu').classList.add('hidden');">Services</a>
+            <a href="#why-us" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-300" onclick="document.getElementById('mobile-menu').classList.add('hidden');">Why Us?</a>
+            <a href="#pricing" class="block px-4 py-2 text-gray-700 hover:bg-red-50 hover:text-primary transition duration-300" onclick="document.getElementById('mobile-menu').classList.add('hidden');">Pricing</a>
+            <a href="#contact" class="block px-4 py-2 text-white bg-primary mx-4 my-2 rounded-lg text-center hover:bg-red-600 transition duration-300" onclick="document.getElementById('mobile-menu').classList.add('hidden');">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="max-w-7xl mx-auto">
+
+        <!-- 1. Hero Section -->
+        <section id="home" class="py-20 md:py-32 px-4 sm:px-6 lg:px-8 text-center bg-white rounded-b-xl shadow-inner mb-12">
+            <div class="max-w-4xl mx-auto">
+                <p class="text-sm font-semibold uppercase text-primary mb-3 tracking-widest">Republic Digital Management Committee</p>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-secondary mb-4 leading-tight">
+                    Strategic Digital Marketing & <span class="text-primary">Political Consulting Agency</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+                    We specialize in building strong digital identities, driving mass outreach, and executing high-impact political & business campaigns for measurable growth and real conversions.
+                </p>
+                <a href="#contact" class="inline-block bg-primary text-white font-semibold py-3 px-8 rounded-lg shadow-xl hover:bg-red-700 transition duration-300 transform hover:scale-105">
+                    Start Your Campaign Today
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. About Us Section -->
+        <section id="about" class="py-16 px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-extrabold text-center text-secondary mb-12">About Us</h2>
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 bg-white p-8 rounded-xl shadow-2xl">
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-4 flex items-center">
+                        <i data-lucide="building-2" class="w-6 h-6 mr-2"></i> Who We Are
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Republic Digital Management Committee is a results-driven digital marketing & political consulting agency. We specialize in building strong digital identities, driving mass outreach, and executing high-impact political & business campaigns. With expertise in strategy, content creation, research, and performance marketing, we deliver measurable growth and real conversions.
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary mb-2 flex items-center">
+                            <i data-lucide="eye" class="w-6 h-6 mr-2 text-primary"></i> Our Vision
+                        </h3>
+                        <p class="text-gray-700">
+                            To empower leaders, brands, and businesses with powerful digital solutions that create influence, trust, and long-term growth.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary mb-2 flex items-center">
+                            <i data-lucide="target" class="w-6 h-6 mr-2 text-primary"></i> Our Mission
+                        </h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                            <li>To provide data-driven, creative, and high-performing digital solutions.</li>
+                            <li>To design targeted political & brand campaigns that create maximum impact.</li>
+                            <li>To deliver results that help clients win—online and on-ground.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services Section -->
+        <section id="services" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+            <h2 class="text-4xl font-extrabold text-center text-secondary mb-12">Our Core Services</h2>
+            <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service Card 1: Social Media Marketing -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-primary">
+                    <div class="text-primary mb-4"><i data-lucide="megaphone" class="w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">1. Social Media Marketing</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>Daily content creation (posts, reels, graphics)</li>
+                        <li>Social media management for Instagram, Facebook, YouTube, X</li>
+                        <li>Page growth strategy</li>
+                        <li>Audience engagement & community building</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 2: Performance Ads -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-primary">
+                    <div class="text-primary mb-4"><i data-lucide="trending-up" class="w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">2. Performance Ads</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>Lead generation campaigns</li>
+                        <li>Website traffic & brand awareness ads</li>
+                        <li>Conversion-focused ad campaigns (Meta & Google)</li>
+                        <li>A/B testing & advanced analytics</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 3: SEO & Website Optimization -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-primary">
+                    <div class="text-primary mb-4"><i data-lucide="monitor-dot" class="w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">3. SEO & Website Optimization</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>Website redesign & optimization</li>
+                        <li>Keyword research & ranking improvement</li>
+                        <li>On-page & off-page SEO</li>
+                        <li>Technical SEO & competitor research</li>
+                    </ul>
+                </div>
+                
+                <!-- Service Card 4: Political Consulting & PR Strategy -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-primary">
+                    <div class="text-primary mb-4"><i data-lucide="users" class="w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">4. Political Consulting & PR Strategy</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>Booth-level data analysis</li>
+                        <li>Voter research & surveys</li>
+                        <li>Political content planning</li>
+                        <li>Public communication strategy & Speech writing</li>
+                        <li>Influencer outreach & PR</li>
+                    </ul>
+                </div>
+                
+                <!-- Service Card 5: Content Creation & Branding -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-primary">
+                    <div class="text-primary mb-4"><i data-lucide="palette" class="w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">5. Content Creation & Branding</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>Graphic design & Video editing</li>
+                        <li>Brand kit design</li>
+                        <li>Posters, banners, brochures</li>
+                        <li>Promotional videos</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 6: Influencer Marketing & Email -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-xl border-t-4 border-primary">
+                    <div class="text-primary mb-4"><i data-lucide="mail-check" class="w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">6. Influencer & Email Marketing</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>Collaboration with local & niche influencers</li>
+                        <li>Performance tracking</li>
+                        <li class="pt-2 font-semibold">Email Marketing & Automation:</li>
+                        <li>Cold email campaigns & Newsletters</li>
+                        <li>Automation funnels</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+        
+        <!-- 4. Why Work With Us Section (Features) -->
+        <section id="why-us" class="py-16 px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-extrabold text-center text-secondary mb-12">Why Work With Us?</h2>
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Feature 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center transform hover:scale-[1.02] transition duration-300">
+                    <i data-lucide="briefcase" class="w-10 h-10 text-primary mx-auto mb-3"></i>
+                    <h3 class="text-xl font-semibold text-secondary mb-2">Proven Experience</h3>
+                    <p class="text-gray-600 text-sm">Strong track record in executing successful political & business campaigns.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center transform hover:scale-[1.02] transition duration-300">
+                    <i data-lucide="database" class="w-10 h-10 text-primary mx-auto mb-3"></i>
+                    <h3 class="text-xl font-semibold text-secondary mb-2">Data-Driven Approach</h3>
+                    <p class="text-gray-600 text-sm">Every decision is backed by solid research, analytics, and data-driven insights.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center transform hover:scale-[1.02] transition duration-300">
+                    <i data-lucide="lightbulb" class="w-10 h-10 text-primary mx-auto mb-3"></i>
+                    <h3 class="text-xl font-semibold text-secondary mb-2">Creative Strategy</h3>
+                    <p class="text-gray-600 text-sm">We combine creative content execution with high-impact strategic planning.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center transform hover:scale-[1.02] transition duration-300">
+                    <i data-lucide="activity" class="w-10 h-10 text-primary mx-auto mb-3"></i>
+                    <h3 class="text-xl font-semibold text-secondary mb-2">Transparent Reporting</h3>
+                    <p class="text-gray-600 text-sm">Clear, regular, and honest reporting and analytics on campaign performance.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center transform hover:scale-[1.02] transition duration-300">
+                    <i data-lucide="shield-check" class="w-10 h-10 text-primary mx-auto mb-3"></i>
+                    <h3 class="text-xl font-semibold text-secondary mb-2">Fast Execution</h3>
+                    <p class="text-gray-600 text-sm">Rapid deployment and quality delivery, especially crucial during fast-paced campaigns.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center transform hover:scale-[1.02] transition duration-300">
+                    <i data-lucide="clock" class="w-10 h-10 text-primary mx-auto mb-3"></i>
+                    <h3 class="text-xl font-semibold text-secondary mb-2">24/7 Campaign Support</h3>
+                    <p class="text-gray-600 text-sm">Dedicated availability during critical campaign phases for peace of mind.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. Pricing & Packages Section -->
+        <section id="pricing" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+            <h2 class="text-4xl font-extrabold text-center text-secondary mb-12">Pricing & Campaign Packages</h2>
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Pricing Card 1: Starter -->
+                <div class="bg-white p-8 rounded-xl shadow-2xl flex flex-col justify-between transform hover:scale-105 transition duration-300 border-t-4 border-gray-200">
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary mb-2">Starter Package</h3>
+                        <p class="text-gray-500 mb-6">Foundational Digital Presence</p>
+                        <p class="text-4xl font-extrabold text-primary mb-4">₹25,000<span class="text-xl font-medium text-gray-500">/month</span></p>
+                        <ul class="text-gray-700 space-y-3 mb-8">
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>12 posts + 8 reels</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>Page handling & engagement</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>Basic analytics report</li>
+                            <li class="flex items-center text-gray-400"><i data-lucide="x" class="w-5 h-5 text-red-400 mr-2"></i>Ads management</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="text-center w-full py-3 bg-gray-200 text-secondary font-semibold rounded-lg hover:bg-gray-300 transition duration-300">Choose Starter</a>
+                </div>
+
+                <!-- Pricing Card 2: Growth -->
+                <div class="bg-white p-8 rounded-xl shadow-2xl flex flex-col justify-between transform hover:scale-105 transition duration-300 border-t-4 border-primary">
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary mb-2">Growth Package</h3>
+                        <p class="text-gray-500 mb-6">Accelerated Audience Reach</p>
+                        <p class="text-4xl font-extrabold text-primary mb-4">₹50,000<span class="text-xl font-medium text-gray-500">/month</span></p>
+                        <ul class="text-gray-700 space-y-3 mb-8">
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>20 posts + 12 reels</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>SMM + basic ads management</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>Monthly brand strategy session</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>Influencer support & tracking</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="text-center w-full py-3 bg-primary text-white font-semibold rounded-lg hover:bg-red-600 transition duration-300 shadow-md">Choose Growth</a>
+                </div>
+
+                <!-- Pricing Card 3: Premium -->
+                <div class="bg-white p-8 rounded-xl shadow-2xl flex flex-col justify-between transform hover:scale-105 transition duration-300 border-t-4 border-gray-200">
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary mb-2">Premium Package</h3>
+                        <p class="text-gray-500 mb-6">Full Digital Domination</p>
+                        <p class="text-4xl font-extrabold text-primary mb-4">₹1,00,000<span class="text-xl font-medium text-gray-500">–₹3,00,000/month</span></p>
+                        <ul class="text-gray-700 space-y-3 mb-8">
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>Complete digital management</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>Political strategy + PR + advanced ads</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>Customized content & branding</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>24/7 dedicated support</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="text-center w-full py-3 bg-gray-200 text-secondary font-semibold rounded-lg hover:bg-gray-300 transition duration-300">Choose Premium</a>
+                </div>
+
+                <!-- Pricing Card 4: Political Full Campaign -->
+                <div class="bg-primary text-white p-8 rounded-xl shadow-2xl flex flex-col justify-between transform hover:scale-105 transition duration-300">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">Political Full Campaign</h3>
+                        <p class="mb-6 opacity-80">Win Your Election</p>
+                        <p class="text-4xl font-extrabold mb-4">₹5–15 Lakh</p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 mr-2"></i>Booth-level data analysis & strategy</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 mr-2"></i>Voter sentiment report & surveys</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 mr-2"></i>Daily content planning + PR</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 mr-2"></i>Full digital + ground support team</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="text-center w-full py-3 bg-white text-primary font-semibold rounded-lg hover:bg-gray-100 transition duration-300 shadow-md">Request Consultation</a>
+                </div>
+
+            </div>
+            <!-- Case Study / Impact Callout -->
+            <div class="mt-16 text-center max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-xl">
+                <h3 class="text-2xl font-bold text-secondary mb-3">Our Impact & Case Studies</h3>
+                <p class="text-gray-600 mb-4">
+                    We deliver results that matter. Contact us to view a confidential portfolio of our successful campaigns and measurable client growth.
+                </p>
+                <a href="#contact" class="inline-flex items-center text-primary font-semibold hover:text-red-700 transition duration-300">
+                    <i data-lucide="chevron-right" class="w-5 h-5 mr-1"></i> Request Case Studies
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. Get in Touch Section -->
+        <section id="contact" class="py-16 px-4 sm:px-6 lg:px-8 bg-secondary rounded-t-xl">
+            <h2 class="text-4xl font-extrabold text-center text-white mb-12">Get in Touch</h2>
+            <div class="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-2xl grid md:grid-cols-2 gap-8">
+                
+                <!-- Contact Info Column -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-secondary mb-4">Republic Digital Management Committee</h3>
+                    
+                    <!-- Updated Contact Details with Mock Info -->
+                    <div class="flex items-start">
+                        <i data-lucide="phone" class="w-6 h-6 text-primary mr-3 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">Phone</p>
+                            <a href="tel:+919876543210" class="text-gray-600 hover:text-primary transition duration-300 cursor-pointer">+91 98765 43210</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <i data-lucide="mail" class="w-6 h-6 text-primary mr-3 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">Email</p>
+                            <a href="mailto:consult@rdmc.in" class="text-gray-600 hover:text-primary transition duration-300 cursor-pointer">consult@rdmc.in</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <i data-lucide="instagram" class="w-6 h-6 text-primary mr-3 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">Instagram</p>
+                            <a href="https://instagram.com/republic.dmc" target="_blank" class="text-gray-600 hover:text-primary transition duration-300 cursor-pointer">@republic.dmc</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <i data-lucide="globe" class="w-6 h-6 text-primary mr-3 mt-1 flex-shrink-0"></i>
+                        <div>
+                            <p class="font-semibold text-gray-800">Website</p>
+                            <a href="#" class="text-gray-600 hover:text-primary transition duration-300 cursor-pointer">www.rdmc.in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simple Contact Form with JavaScript functionality -->
+                <form id="contact-form" class="space-y-4">
+                    <h4 class="text-xl font-bold text-secondary">Send us a message</h4>
+                    <div>
+                        <!-- Added 'name' attribute and 'required' -->
+                        <input type="text" name="name" placeholder="Your Name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary" required>
+                    </div>
+                    <div>
+                        <!-- Added 'name' attribute and 'required' -->
+                        <input type="email" name="email" placeholder="Your Email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary" required>
+                    </div>
+                    <div>
+                        <!-- Added 'name' attribute and 'required' -->
+                        <textarea name="message" placeholder="Tell us about your campaign needs..." rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-primary text-white font-semibold py-3 rounded-lg shadow-md hover:bg-red-700 transition duration-300">
+                        Submit Inquiry
+                    </button>
+                    <p class="text-xs text-gray-500 text-center pt-2">We typically respond within 24 hours.</p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-gray-400 py-8 px-4 text-center">
+        <p class="text-sm">&copy; <span id="current-year"></span> Republic Digital Management Committee. All rights reserved.</p>
+        <p class="text-xs mt-1">Strategic Digital Marketing & Political Consulting Agency</p>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu, Footer Year, and Form Submission -->
+    <script>
+        document.getElementById('menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Initialize Lucide Icons after the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+
+        // --- Form Submission Handler for the 'working' functionality ---
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Default form submission रोकें
+
+            const form = e.target;
+            // Get values from the named inputs
+            const name = form.elements['name'].value;
+            const email = form.elements['email'].value;
+            const message = form.elements['message'].value;
+
+            // Simple validation check (HTML 'required' attribute handles most of it)
+            if (!name || !email || !message) {
+                // If this runs, it means the browser's native validation failed,
+                // but we should still log an error.
+                console.error("Please fill out all fields.");
+                return; 
+            }
+
+            // 1. Simulate server processing: log the data to the console
+            console.log("--- Form Submission Data (Simulated) ---");
+            console.log("Name:", name);
+            console.log("Email:", email);
+            console.log("Message:", message);
+            console.log("--- End Data ---");
+
+            // 2. Show the success modal (custom message box)
+            document.getElementById('success-modal').classList.remove('hidden');
+
+            // 3. Clear the form fields after successful 'submission'
+            form.reset();
+        });
+    </script>
+</body>
+</html>
